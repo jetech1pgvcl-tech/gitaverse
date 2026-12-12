@@ -1,0 +1,24 @@
+{
+ "name": "GitaVerse – Wisdom for Every Life",
+ "short_name": "GitaVerse",
+ "lang": "gu",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#fff8ec",
+ "theme_color": "#d9731a",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any maskable"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ]
+}
