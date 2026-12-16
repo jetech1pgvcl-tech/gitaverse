@@ -29,12 +29,6 @@ h1{font-size:1.5rem;margin:6px 0 2px;text-align:center}
 .tile b{font-size:.95rem}
 .ask{margin-top:22px;background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:14px}
 .ask h2{font-size:1.1rem;margin:0 0 8px}
-textarea{width:100%;min-height:90px;border:1px solid var(--bd);border-radius:12px;padding:10px;font:inherit;background:var(--bg);color:var(--ink);resize:vertical}
-button.go{margin-top:8px;width:100%;background:var(--acc);color:#fff;border:0;border-radius:12px;padding:12px;font:inherit;font-weight:700;cursor:pointer}
-button.go:disabled{opacity:.6}
-#ans{white-space:pre-wrap;margin-top:12px;background:var(--acc2);border-radius:12px;padding:12px;display:none}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0}
-.chips button{border:1px solid var(--bd);background:var(--bg);color:var(--mut);border-radius:999px;padding:4px 10px;font:inherit;font-size:.8rem;cursor:pointer}
 #modal{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:flex-end;justify-content:center;z-index:5}
 #modal.on{display:flex}
 .sheet{background:var(--card);width:100%;max-width:760px;max-height:85%;overflow:auto;border-radius:20px 20px 0 0;padding:18px 16px calc(20px + env(safe-area-inset-bottom,0px))}
@@ -46,7 +40,6 @@ button.go:disabled{opacity:.6}
 .row{display:flex;gap:8px;margin-top:12px}
 .row button{flex:1;padding:11px;border-radius:12px;border:1px solid var(--bd);background:var(--bg);color:var(--ink);font:inherit;cursor:pointer}
 .row .p{background:var(--acc);color:#fff;border:0}
-.foot{text-align:center;color:var(--mut);font-size:.75rem;margin-top:18px}
 body{background:radial-gradient(900px 420px at 50% -140px,rgba(26,140,160,.30),transparent 65%),radial-gradient(700px 380px at 100% 0,rgba(217,115,26,.26),transparent 60%),var(--bg);background-attachment:fixed}
 h1{font-size:2.3rem;margin-top:16px;letter-spacing:.5px;background:linear-gradient(90deg,#e0701a,#c2185b,#1a8ca0);-webkit-background-clip:text;background-clip:text;color:transparent}
 .sub{letter-spacing:3px;text-transform:uppercase;font-size:.78rem;font-weight:600;margin-bottom:20px}
@@ -57,18 +50,14 @@ h1{font-size:2.3rem;margin-top:16px;letter-spacing:.5px;background:linear-gradie
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .tile{background:linear-gradient(150deg,hsl(var(--h) 40% 22%),var(--card));border-color:hsl(var(--h) 35% 32%)}}
 .ask{border-radius:22px;border:1px solid var(--bd);box-shadow:0 8px 28px rgba(217,115,26,.18);border-top:4px solid var(--acc)}
 .ask h2{font-size:1.2rem}
-button.go{background:linear-gradient(90deg,#e0701a,#c2185b);font-size:1rem;box-shadow:0 6px 16px rgba(194,24,91,.3)}
-#ans{white-space:normal;background:var(--bg);border:1px solid var(--bd);border-radius:16px;animation:pop .4s both}
 .a-t{font-weight:700;font-size:1.1rem;color:var(--acc);margin:10px 0 4px}
 .a-h{font-weight:700;margin-top:8px}
 .v{border-left:3px solid var(--acc);background:var(--acc2);padding:6px 10px;margin:6px 0;border-radius:0 10px 10px 0;font-size:.93rem}
-#ans ol{margin:4px 0 8px;padding-left:20px}
 #modal{backdrop-filter:blur(4px)}
 .sheet{animation:up .3s both;border-top:5px solid var(--acc)}
 .sheet h3{font-size:1.5rem}
 .sheet li{background:var(--acc2);border-radius:10px;padding:8px 10px;list-style:none;margin-left:-18px}
 @keyframes up{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
-#q,#go,#chips,#ans{display:none!important}
 main{padding-bottom:70px}
 .flt{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
 .flt button{white-space:nowrap;border:1px solid var(--bd);background:var(--bg);color:var(--ink);border-radius:999px;padding:6px 12px;font:inherit;font-size:.85rem;cursor:pointer}
@@ -90,15 +79,11 @@ main{padding-bottom:70px}
 <h2>🙏 પ્રશ્ન પસંદ કરો</h2>
 <div class="flt" id="flt"></div>
 <div class="qs" id="qs"></div>
-<textarea id="q" placeholder="તમારા જીવનનો પ્રશ્ન અહીં લખો… (દા.ત. મને ખૂબ ચિંતા રહે છે, શું કરું?)"></textarea>
-<div class="chips" id="chips"></div>
-<button class="go" id="go">ગીતામાંથી ઉત્તર મેળવો</button>
-<div id="ans" aria-live="polite"></div>
 </section>
 </main>
 
 <div class="by">✍️ પ્રશાંત ઠાકર</div>
-<div id="modal"><div class="sheet" id="sheet"></div></div>
+<div id="modal" role="dialog" aria-modal="true" aria-label="વિગતવાર માર્ગદર્શન"><div class="sheet" id="sheet"></div></div>
 
 <script>
 var T=[
@@ -116,18 +101,11 @@ var T=[
 {i:"🧠",n:"મન-નિગ્રહ",e:"આત્મા જ મિત્ર અને આત્મા જ શત્રુ.",p:["આત્મા વડે આત્માનો ઉદ્ધાર કર; આત્મા જ આત્માનો મિત્ર અને શત્રુ છે. (૬-૫,૬)","મન ચંચળ છે, પણ અભ્યાસ અને વૈરાગ્યથી વશ થાય છે. (૬-૩૫)","શરીરથી ઇન્દ્રિયો પર, ઇન્દ્રિયોથી મન પર, મનથી બુદ્ધિ પર અને બુદ્ધિથી પર આત્મા છે. (૩-૪૨)","પવિત્ર સ્થળે, સ્થિર આસને, નાસિકાગ્રે દૃષ્ટિ રાખી ધ્યાન કરવું. (૬-૧૧થી ૧૪)"]},
 {i:"🔥",n:"કામ-ક્રોધ",e:"આત્માનો નાશ કરનારા ત્રણ દ્વાર.",p:["કામ, ક્રોધ અને લોભ/મોહ નરકનાં ત્રણ દ્વાર છે; તેનો તરત ત્યાગ કર. (૧૬-૨૧)","રજોગુણથી ઉત્પન્ન થતો ‘કામ’ મહાશત્રુ છે; જ્ઞાનીનું વિવેકજ્ઞાન ઢંકાઈ જાય છે. (૩-૩૭,૩૯)","ઇન્દ્રિયો, મન અને બુદ્ધિ કામના આશ્રયસ્થાન છે; તેને વશ કરી કામરૂપી શત્રુને હણ. (૩-૪૦,૪૩)","દંભ, અભિમાન, ક્રોધ, કઠોરતા આસુરી સંપત્તિ છે; અભય, સત્ય, અહિંસા દૈવી સંપત્તિ. (૧૬-૧થી૫)"]}
 ];
-var KB="અ૧ અર્જુને સગાંને જોઈ વિષાદ પામી યુદ્ધ છોડ્યું. અ૨ આત્મા અમર, સ્વધર્મ, કર્મનો જ અધિકાર ફળનો નહીં (૨-૪૭), સમતા એ યોગ, સ્થિતપ્રજ્ઞના લક્ષણો (૨-૫૫થી૫૮). અ૩ કર્મ વગર કોઈ રહી શકતું નથી, કામ મહાશત્રુ, મન-ઇન્દ્રિય-બુદ્ધિ-આત્મા ક્રમ. અ૪ જ્ઞાનાગ્નિ, ધર્મસ્થાપના માટે ઈશ્વરનો અવતાર, સંશય જ્ઞાનતલવારથી કાપવો. અ૫ કર્મસંન્યાસ-કર્મયોગ, ઇન્દ્રિયો વિષયોમાં વર્તે છે, સમદર્શન (૫-૧૮), બાહ્ય સુખ દુઃખનું કારણ. અ૬ આત્માથી આત્મોદ્ધાર, ધ્યાન-આસન, મિતાહાર, મન અભ્યાસ-વૈરાગ્યથી વશ, યોગભ્રષ્ટની ગતિ, યોગી શ્રેષ્ઠ. અ૭ પરા-અપરા પ્રકૃતિ, ચાર પ્રકારના ભક્તો, માયા શરણાગતિથી તરાય. અ૮ બ્રહ્મ-અધ્યાત્મ, અંતકાળે સ્મરણ, પુનર્જન્મ-મુક્તિ. અ૯ રાજવિદ્યા રાજગુહ્ય, પત્રં પુષ્પં, અનન્ય ભક્તિ, જે કરે તે અર્પણ. અ૧૦ વિભૂતિ, ઈશ્વર સર્વનું મૂળ. અ૧૧ વિશ્વરૂપ દર્શન, અનન્ય ભક્તિથી જ શક્ય. અ૧૨ સાકાર-નિરાકાર, અભ્યાસ<જ્ઞાન<ધ્યાન<કર્મફળત્યાગ, ભક્તના ગુણો. અ૧૩ ક્ષેત્ર-ક્ષેત્રજ્ઞ, પ્રકૃતિ-પુરુષ. અ૧૪ સત્ત્વ-રજસ-તમસ, ગુણાતીત. અ૧૫ સંસારવૃક્ષ, ક્ષર-અક્ષર-પુરુષોત્તમ. અ૧૬ દૈવી-આસુરી સંપત્તિ, કામ-ક્રોધ-લોભ નરકદ્વાર, શાસ્ત્ર પ્રમાણ. અ૧૭ ત્રિવિધ શ્રદ્ધા, આહાર, યજ્ઞ, તપ, દાન. અ૧૮ સંન્યાસ-ત્યાગ, સ્વભાવજ કર્મ, શરણાગતિ (૧૮-૬૬), અર્જુનનો મોહ દૂર.";
-var g=document.getElementById("grid"),sh=document.getElementById("sheet"),md=document.getElementById("modal"),q=document.getElementById("q");
-function esc(s){return s.replace(/[&<>"']/g,function(c){return "&#"+c.charCodeAt(0)+";"})}
-T.forEach(function(t,k){var b=document.createElement("button");b.className="tile";b.innerHTML='<span class="ic">'+t.i+'</span><b>'+esc(t.n)+'</b>';b.onclick=function(){open_(k)};g.appendChild(b)});
-function open_(k){var t=T[k];sh.innerHTML='<h3>'+t.i+' '+esc(t.n)+'</h3><p class="ess">'+esc(t.e)+'</p><ul>'+t.p.map(function(x){return "<li>"+esc(x)+"</li>"}).join("")+'</ul><div class="row"><button id="cl">બંધ કરો</button><button class="p" id="as">આ વિશે પૂછો</button></div>';
-md.classList.add("on");document.getElementById("cl").onclick=close_;
-document.getElementById("as").onclick=function(){close_();q.value=t.n+" વિશે ગીતા શું કહે છે અને મારા જીવનમાં તે કેવી રીતે લાગુ કરું?";document.getElementById("ask").scrollIntoView({behavior:"smooth"});q.focus()}}
-function close_(){md.classList.remove("on")}
+var g=document.getElementById("grid"),sh=document.getElementById("sheet"),md=document.getElementById("modal"),lastFocus=null;
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return "&#"+c.charCodeAt(0)+";"})}
+function close_(){md.classList.remove("on");if(lastFocus&&typeof lastFocus.focus==="function")lastFocus.focus();lastFocus=null}
 md.onclick=function(e){if(e.target===md)close_()};
-var ex=["મને ખૂબ ચિંતા અને ડર રહે છે","ગુસ્સો કાબૂમાં નથી રહેતો","નોકરી/ધંધામાં નિષ્ફળતા મળી","મન શાંત કેમ કરવું?"];
-var ch=document.getElementById("chips");ex.forEach(function(x){var b=document.createElement("button");b.textContent=x;b.onclick=function(){q.value=x};ch.appendChild(b)});
-var ans=document.getElementById("ans"),go=document.getElementById("go"),ctl=null;
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&md.classList.contains("on"))close_()});
 </script>
 <script>
 T.splice(1,0,{i:"🎯",n:"ધ્યેય",e:"ધ્યેય સ્પષ્ટ રાખો, મન-બુદ્ધિ તેમાં પરોવો.",p:["મારામાં મન રાખ, મારામાં બુદ્ધિ પરોવ. (૧૨-૮)","આત્મા વડે આત્માનો ઉદ્ધાર કર; ધ્યેય તરફ જાતે ઊઠવું પડે. (૬-૫)","પોતાનો સ્વધર્મ-ફરજ ઓળખી તેમાં લાગ. (૩-૩૫)","મન ભટકે ત્યાંથી પાછું વાળી ધ્યેયમાં સ્થિર કર. (૬-૨૫,૩૫)","સંશય કાપી ઊભો થા અને નિમિત્ત બન. (૪-૪૨, ૧૧-૩૩)"]},{i:"🏆",n:"સફળતા",e:"સિદ્ધિ-અસિદ્ધિમાં સમતા સાથે સતત યોગ્ય કર્મ.",p:["સફળતા-નિષ્ફળતામાં સમતા રાખી કર્મ કર – એ જ યોગ. (૨-૪૮)","ફળનો અધિકાર નથી, છતાં કર્મ ન કરવાનો આગ્રહ ન રાખ. (૨-૪૭)","અનાસક્ત બની સતત યોગ્ય કર્મ કરનાર જનકાદિ પરમ સિદ્ધિ પામ્યા. (૩-૧૯,૨૦)","જ્યાં માર્ગદર્શક કૃષ્ણ અને ધનુર્ધારી અર્જુન (પ્રયત્ન), ત્યાં લક્ષ્મી, વિજય, ઐશ્વર્ય. (૧૮-૭૮)"]});
@@ -144,46 +122,17 @@ var A=[
 {k:["લોભ","મોહ","વ્યસન","લાલચ","કામના","lobh","moh","vyasan","craving","addiction"],t:"🕸️ લોભ, મોહ અને વ્યસન",v:["કામ, ક્રોધ અને લોભ નરકનાં દ્વાર. (૧૬-૨૧)","ઇન્દ્રિયો, મન, બુદ્ધિ કામનાં આશ્રયસ્થાન; તેને વશ કરી શત્રુને હણ. (૩-૪૦,૪૩)"],a:"ઇચ્છા વિવેકને ઢાંકી દે છે; પહેલાં ટ્રિગર ઓળખો.",s:["ઇચ્છા ક્યારે જાગે છે તે નોંધો.","તે સમયે ૫ ઊંડા શ્વાસ લઈ બીજું કામ કરો."]},
 {k:["શાંતિ","અશાંત","એકલ","સુખ","shanti","ashant","peace","lonely","sukh"],t:"🕊️ શાંતિ અને સુખ",v:["શ્રદ્ધા અને જ્ઞાનથી પરમ શાંતિ મળે છે. (૪-૩૯)","બાહ્ય વિષયોમાં આસક્ત ન હોય તેને આત્મામાં સુખ મળે છે. (૫-૨૧)","સર્વ ભાવથી શરણે જા, પરમ શાંતિ પામ. (૧૮-૬૨)"],a:"શાંતિ બહારથી નહીં, આસક્તિ ઘટવાથી અને આત્મ-સંતોષથી આવે છે.",s:["રોજ ૧૫ મિનિટ મૌન કે ધ્યાન કરો.","‘જે કરું તે તને અર્પણ’ ભાવ રાખો. (૯-૨૭)"]},
 {k:["નોકરી","ધંધ","કામકાજ","જોબ","પૈસા","કમાણી","job","business","dhandho","paisa","work"],t:"💼 નોકરી, ધંધો અને ફરજ",v:["કર્મનો અધિકાર છે, ફળનો નહીં. (૨-૪૭)","કર્તવ્ય સમજી, ફળની ઇચ્છા વિના કરેલું કર્મ સાત્ત્વિક છે. (૧૮-૯)","જે કરે, ખાય, દાન કરે તે બધું અર્પણ કર. (૯-૨૭)"],a:"કામને સેવા ગણી પૂરા મનથી કરો; પરિણામની તુલનાને બદલે ગુણવત્તા પર ધ્યાન આપો.",s:["આજના કામની ગુણવત્તા માટે એક સુધારો નક્કી કરો.","સફળતા-નિષ્ફળતા બંનેમાં સમતા રાખો."]}];
-var SAFE=["આત્મહત્યા","મરી જવ","મરવું છે","જીવવું નથી","suicide","marvu chhe","jivvu nathi"];
-function draw(){g.innerHTML="";T.forEach(function(t,k){var b=document.createElement("button");b.className="tile";b.style.setProperty("--h",(k*37+25)%360);b.style.animationDelay=(k*40)+"ms";b.innerHTML='<span class="ic">'+t.i+'</span><b>'+esc(t.n)+'</b>';b.onclick=function(){open_(k)};g.appendChild(b)})}
+function draw(){g.innerHTML="";T.forEach(function(t,k){var b=document.createElement("button");b.className="tile";b.style.setProperty("--h",(k*37+25)%360);b.style.animationDelay=(k*40)+"ms";b.innerHTML='<span class="ic">'+esc(t.i)+'</span><b>'+esc(t.n)+'</b>';b.onclick=function(){open_(k)};g.appendChild(b)})}
 draw();
-ch.innerHTML="";["મને ખૂબ ચિંતા અને ડર રહે છે","ગુસ્સો કાબૂમાં નથી રહેતો","મારે જીવનમાં સફળતા જોઈએ છે","મારું ધ્યેય નક્કી નથી થતું","મન શાંત કેમ કરવું?"].forEach(function(x){var b=document.createElement("button");b.textContent=x;b.onclick=function(){q.value=x};ch.appendChild(b)});
-function pick(v){var s=v.toLowerCase(),r=[];A.forEach(function(a){var n=0;a.k.forEach(function(w){if(s.indexOf(w)>-1)n+=w.length>4?2:1});if(n)r.push({n:n,t:a.t,v:a.v,a:a.a,s:a.s})});T.forEach(function(t){if(s.indexOf(t.n.toLowerCase())>-1)r.push({n:3,t:t.i+" "+t.n,v:t.p.slice(0,3),a:t.e,s:null})});r.sort(function(x,y){return y.n-x.n});return r.slice(0,2)}
-function card(x){var h='<div class="a-t">'+esc(x.t)+'</div>'+x.v.map(function(y){return '<div class="v">'+esc(y)+'</div>'}).join("")+'<p>'+esc(x.a)+'</p>';if(x.s)h+='<div class="a-h">👣 આજથી પગલાં</div><ol>'+x.s.map(function(y){return '<li>'+esc(y)+'</li>'}).join("")+'</ol>';return h}
-go.onclick=function(){var v=q.value.trim().toLowerCase();if(!v)return;ans.style.display="block";
-if(SAFE.some(function(w){return v.indexOf(w)>-1})){ans.innerHTML='<div class="a-t">🤍 તમે એકલા નથી</div><p>તમે જે અનુભવો છો તે ખૂબ ભારે છે. કૃપા કરી હમણાં જ કોઈ વિશ્વાસુ વ્યક્તિને ફોન કરો અથવા પાસે બોલાવો. તાત્કાલિક જોખમ હોય તો તમારા દેશની ઇમરજન્સી સેવા (ભારતમાં ૧૧૨) કે હેલ્પલાઇન (ભારતમાં Tele-MANAS: 14416) પર સંપર્ક કરો. આજે મદદ માંગવી એ પોતાનો સાચો મિત્ર બનવા જેવું છે. (૬-૫)</p>';return}
-var r=pick(v);
-if(!r.length){ans.innerHTML='<div class="a-t">🙏 ગીતાનું મૂળ સૂત્ર</div><div class="v">કર્મનો અધિકાર છે, ફળનો નહીં. (૨-૪૭)</div><div class="v">આત્મા વડે આત્માનો ઉદ્ધાર કર. (૬-૫)</div><div class="v">શરણે આવ, હું તને મુક્ત કરીશ; શોક ન કર. (૧૮-૬૬)</div><p>તમારા પ્રશ્ન માટે ચોક્કસ શબ્દ વાપરો – જેમ કે ચિંતા, ગુસ્સો, નિષ્ફળતા, સફળતા, ધ્યેય, સંબંધ, નોકરી, શાંતિ, મૂંઝવણ.</p>';return}
-ans.innerHTML=r.map(card).join('<hr>');ans.scrollIntoView({behavior:"smooth",block:"nearest"})};
 </script>
 <script>
-function ext(i,w){w.forEach(function(x){A[i].k.push(x)})}
-ext(0,["ગભરાટ","પરેશાન","ભવિષ્ય","પરીક્ષા","ઉચાટ","ફિકર","bhavishya","pariksha","parishan","future","overthink","nervous","fikar"]);
-ext(1,["દુશ્મન","અન્યાય","ઝઘડો","ચીડિયા","dushman","anyay","jhagdo","irritat"]);
-ext(2,["અસફળ","નાસીપાસ","ભાંગી","પરિણામ","asafal","nasipas","result","પાછળ રહી"]);
-ext(3,["ઉન્નતિ","આગળ વધ","વિકાસ","સપના","સિદ્ધિ","હેતુ","જીવનનો અર્થ","growth","dream","vikas","purpose","aim"]);
-ext(4,["સમજાતું નથી","પસંદગી","પસંદ કરવું","સલાહ","choose","choice","salah"]);
-ext(5,["મન લાગતું નથી","ભણ","અભ્યાસ","વાંચ","study","bhan"]);
-ext(6,["રડ","ઉદાસ","દર્દ","વિરહ","udas","dard","sad"]);
-ext(7,["બાળક","સંતાન","માતા","પિતા","ઘર","ઝઘડા","પ્રેમ","મિત્ર","દોસ્ત","love","friend","parents","pyar","dost","ghar"]);
-ext(8,["ઊંઘ","કંટાળો","મોટિવેશન","મૂડ","ઢીલ","nind","sust"]);
-ext(9,["ઇચ્છા","લાલસા","જુગાર","દારૂ","તમાકુ","ફોન","mobile","lalach"]);
-ext(10,["ખુશ","આનંદ","મજા","સંતોષ","khush","happy","anand","happiness","santosh"]);
-ext(11,["પગાર","ઓફિસ","દુકાન","વેપાર","પ્રમોશન","salary","boss","office","vepar","promotion"]);
-A.push({k:["આત્મવિશ્વાસ","વિશ્વાસ","હિંમત","શરમ","હીનભાવ","confidence","himmat","sharam","low"],t:"💪 આત્મવિશ્વાસ અને હિંમત",v:["ઊઠ, શત્રુઓ પર વિજય મેળવ; તું માત્ર નિમિત્ત થા. (૧૧-૩૩)","આત્મા ન જન્મે છે, ન મરે છે; તે અવિનાશી અને નિત્ય છે. (૨-૨૦)","આત્મા વડે આત્માનો ઉદ્ધાર કર. (૬-૫)"],a:"તું શરીર અને મનથી પણ મોટો, અવિનાશી આત્મા છે; ડર અને હીનભાવ ક્ષણિક છે.",s:["રોજ સવારે પોતાની ૩ સારી બાબતો લખો.","આજે એક નાનું ડરામણું કામ કરી જુઓ."]},
-{k:["અહંકાર","ઘમંડ","અભિમાન","ego","ahankar","abhiman","ghamand"],t:"🪞 અહંકાર અને અભિમાન",v:["“હું કર્તા” એવા અભિમાનનો ત્યાગ કર. (૨-૪૮)","અહંકારી માને છે કે ‘બધું હું જ કરું છું’; કર્મ ગુણોથી થાય છે. (૩-૨૭)","દંભ, દર્પ, અભિમાન આસુરી સંપત્તિના લક્ષણ છે. (૧૬-૪)"],a:"સફળતામાં ‘હું’ ઓછું અને ‘નિમિત્ત’ ભાવ વધારો; તેથી મન હળવું રહે છે.",s:["સફળતાનો શ્રેય બીજાને પણ આપો.","દિવસ પૂરો થતાં કર્મ ઈશ્વરને અર્પણ કરો."]},
-{k:["ભગવાન","ઈશ્વર","પ્રાર્થના","શ્રદ્ધા","પૂજા","god","bhagwan","prarthana","shraddha","bhakti"],t:"🙏 ભક્તિ અને શ્રદ્ધા",v:["પત્ર, પુષ્પ, ફળ કે જળ પ્રેમથી અર્પણ કરે તો હું સ્વીકારું છું. (૯-૨૬)","અનન્ય ભાવે ઉપાસના કરનારના જીવનનો ભાર હું ઉઠાવું છું. (૯-૨૨)","મારામાં મન રાખ, ભક્ત થા, નમસ્કાર કર. (૯-૩૪)"],a:"ભક્તિ એટલે સમર્પણ: નાનું કામ પણ પ્રેમથી ઈશ્વરને અર્પણ કરો.",s:["રોજ ૫ મિનિટ પ્રાર્થના કરો.","દિવસનું એક કામ અર્પણ ભાવથી કરો."]});
-var SW=["ગીતા","શું","કહે","છે","મારા","મારે","મને","કેવી","રીતે","કેમ","હું","કરું","કરવું","જીવન","માટે","થી","અને","પણ","થાય","રહે","નથી"];
-function tgs(w){var o=[];for(var i=0;i+3<=w.length;i++)o.push(w.substr(i,3));return o}
-function gs(o){if(!o._g){o._g={};(o.k?o.k.join(" ")+" "+o.t+" "+o.a:o.n+" "+o.e+" "+o.p.join(" ")).toLowerCase().split(/\s+/).forEach(function(w){tgs(w).forEach(function(t){o._g[t]=1})})}return o._g}
-function pick(v){var s=v.toLowerCase(),r=[];A.forEach(function(a){var n=0;a.k.forEach(function(w){if(s.indexOf(w)>-1)n+=w.length>4?2:1});if(n)r.push({n:n,t:a.t,v:a.v,a:a.a,s:a.s})});T.forEach(function(t){if(s.indexOf(t.n.toLowerCase())>-1)r.push({n:3,t:t.i+" "+t.n,v:t.p.slice(0,3),a:t.e,s:null})});
-if(!r.length){var qw=s.split(/[\s.,?!()\-–]+/).filter(function(w){return w.length>2&&SW.indexOf(w)<0}),sc=[];A.concat(T).forEach(function(o){var g=gs(o),n=0;qw.forEach(function(w){tgs(w).forEach(function(t){if(g[t])n++})});if(n>1)sc.push({n:n,o:o})});
-r=sc.sort(function(x,y){return y.n-x.n}).slice(0,2).map(function(z){var o=z.o;return o.k?{n:z.n,t:o.t,v:o.v,a:o.a,s:o.s,f:1}:{n:z.n,t:o.i+" "+o.n,v:o.p.slice(0,3),a:o.e,s:null,f:1}})}
-return r.sort(function(x,y){return y.n-x.n}).slice(0,2)}
-var card0=card;card=function(x){return (x.f?'<div class="a-h">🔎 તમારા પ્રશ્નને સૌથી નજીકનો ઉત્તર</div>':'')+card0(x)};
-</script>
-<script>
-var D=["ચિંતા મોટે ભાગે ભવિષ્યના પરિણામને પકડી રાખવાથી જન્મે છે. ગીતા કહે છે કે કર્મ આપણા હાથમાં છે અને ફળ નથી, તેથી જેટલું નિયંત્રણમાં છે તેમાં પૂરું ધ્યાન આપો અને બાકી ઈશ્વર પર છોડો. મનને શ્વાસ અને અભ્યાસથી વારંવાર વર્તમાનમાં પાછું લાવવાથી ધીમે ધીમે સ્થિરતા આવે છે.","ક્રોધ ત્યારે જન્મે છે જ્યારે ઇચ્છા પૂરી ન થાય કે અપેક્ષા તૂટે. ગીતા કહે છે કે ઇન્દ્રિયો, મન અને બુદ્ધિને વશમાં રાખવાથી કામ-ક્રોધ શાંત થાય છે. ક્ષણિક આવેશમાં જવાબ આપવાને બદલે થોભવું અને વિવેક જગાડવો એ જ પહેલું પગલું છે.","ગીતા નિષ્ફળતાને સમતાની કસોટી ગણે છે. સિદ્ધિ-અસિદ્ધિમાં મન સમાન રાખવું એ જ યોગ છે. પ્રયત્ન સાચી દિશામાં હોય તો પરિણામ ગમે તે આવે, તમે શીખ્યા છો અને આગળ વધી શકો છો.","ગીતા સફળતા અને ધ્યેયને છોડવાનું નથી કહેતી; તે કર્મને ઉચ્ચ ભાવથી કરવાનું કહે છે. ધ્યેય સ્પષ્ટ રાખો, રોજનો પ્રયત્ન સતત રાખો અને પરિણામને ઈશ્વરની ઇચ્છા ગણી સ્વીકારો. આવો સંતુલિત માર્ગ લાંબા ગાળે સ્થિર સફળતા આપે છે.","અર્જુન પણ દુવિધામાં હતો. ગીતા કહે છે કે જ્ઞાનથી સંશય કાપો, સ્વધર્મ અને ફરજ ઓળખો, અને બરાબર વિચારીને નિર્ણય લો. જેમાં સ્વાર્થ કે ફળની લાલચ ઓછી હોય, તે નિર્ણય સામાન્ય રીતે વુધ સ્પષ્ટ અને શાંત હોય છે.","ચંચળ મન માનવ-સહજ છે; અર્જુન પણ તેને વશ કરવું કઠિન માનતો હતો. કૃષ્ણ કહે છે કે અભ્યાસ અને વૈરાગ્યથી તે વશ થાય છે. રોજનો નાનો, નિયમિત અભ્યાસ ધીમે ધીમે એકાગ્રતા બનાવે છે.","પ્રિયજનનો વિયોગ ગહન દુઃખ આપે છે અને તેને અનુભવવું સ્વાભાવિક છે. ગીતા આત્માની નિત્યતા સમજાવીને શોકમાં આધાર આપે છે અને જીવનનું કર્તવ્ય ચાલુ રાખવા પ્રેરે છે. સમય, સ્વજનો અને પ્રાર્થના દુઃખને હળવું કરે છે.","અપેક્ષા વધે ત્યારે સંબંધ ભારે બને છે. ગીતા દ્વેષ વિના, દયા અને ક્ષમાથી, અહંકાર છોડીને વર્તવાનું કહે છે. સેવા-ભાવે નિભાવેલા સંબંધો બદલાની ગણતરી વિના પણ સમૃદ્ધ બને છે.","આળસ અને પ્રમાદ તમોગુણનું લક્ષણ છે. રજોગુણ એટલે ક્રિયાશીલતા અને સત્ત્વગુણ એટલે જ્ઞાન-નિયમ વધારવાથી તમસ ઘટે છે. સંતુલિત આહાર-નિદ્રા અને નાનાં પગલાંથી શરૂઆત કરો.","ગીતા કામ, ક્રોધ અને લોભને આત્માનો નાશ કરનારા શત્રુ કહે છે. ઇચ્છા વિવેકને ઢાંકી દે છે, તેથી ઇચ્છા ક્યારે અને શા માટે જાગે છે તે ઓળખવું જરૂરી છે. ઇન્દ્રિયો અને મનને શિસ્ત આપવાથી ધીમે ધીમે નિયંત્રણ આવે છે.","ગીતા પ્રમાણે શાંતિ જ્ઞાન, આસક્તિ-ત્યાગ અને સમર્પણથી આવે છે. બહારનાં સુખો ક્ષણિક છે, પણ આત્મ-સંતોષ સ્થિર સુખ આપે છે. મૌન, ધ્યાન અને સંતોષ આનો સરળ અભ્યાસ છે.","ગીતા કર્મયોગ શીખવે છે: કામને ફરજ અને સેવા માનીને કરો. પરિણામ, પ્રમોશન કે સરખામણીની ચિંતા ઘટે તો કામની ગુણવત્તા વધે છે. સફળતા-નિષ્ફળતા બંનેમાં સમતા તણાવ ઘટાડે છે.","ગીતા કહે છે કે તમે નાશવંત શરીર કે ક્ષણિક સ્થિતિ નથી, અવિનાશી આત્મા છો. આ સમજ ડર અને હીનભાવ ઘટાડે છે. નાનાં સાહસો અને ધીમે ધીમે મળતી જીતથી વિશ્વાસ મજબૂત થાય છે.","‘હું જ કરું છું’ એ ભાવ અહંકાર છે. ગીતા કહે છે કે કર્મ પ્રકૃતિના ગુણોથી થાય છે, અને આપણે નિમિત્ત છીએ. આ ભાવ આવે તો સફળતામાં નમ્રતા અને નિષ્ફળતામાં સ્વસ્થતા રહે છે.","ગીતાની ભક્તિ દેખાડો નહીં, સમર્પણ છે. પ્રેમથી અર્પણ કરેલું નાનું પણ સ્વીકાર્ય છે અને અનન્ય ભાવ મનને સ્થિર કરે છે. નિયમિત પ્રાર્થના અને કર્મ-અર્પણ ભક્તિને ગાઢ બનાવે છે."];
+var D=["ચિંતા મોટે ભાગે ભવિષ્યના પરિણામને પકડી રાખવાથી જન્મે છે. ગીતા કહે છે કે કર્મ આપણા હાથમાં છે અને ફળ નથી, તેથી જેટલું નિયંત્રણમાં છે તેમાં પૂરું ધ્યાન આપો અને બાકી ઈશ્વર પર છોડો. મનને શ્વાસ અને અભ્યાસથી વારંવાર વર્તમાનમાં પાછું લાવવાથી ધીમે ધીમે સ્થિરતા આવે છે.","ક્રોધ ત્યારે જન્મે છે જ્યારે ઇચ્છા પૂરી ન થાય કે અપેક્ષા તૂટે. ગીતા કહે છે કે ઇન્દ્રિયો, મન અને બુદ્ધિને વશમાં રાખવાથી કામ-ક્રોધ શાંત થાય છે. ક્ષણિક આવેશમાં જવાબ આપવાને બદલે થોભવું અને વિવેક જગાડવો એ જ પહેલું પગલું છે.","ગીતા નિષ્ફળતાને સમતાની કસોટી ગણે છે. સિદ્ધિ-અસિદ્ધિમાં મન સમાન રાખવું એ જ યોગ છે. પ્રયત્ન સાચી દિશામાં હોય તો પરિણામ ગમે તે આવે, તમે શીખ્યા છો અને આગળ વધી શકો છો.","ગીતા સફળતા અને ધ્યેયને છોડવાનું નથી કહેતી; તે કર્મને ઉચ્ચ ભાવથી કરવાનું કહે છે. ધ્યેય સ્પષ્ટ રાખો, રોજનો પ્રયત્ન સતત રાખો અને પરિણામને ઈશ્વરની ઇચ્છા ગણી સ્વીકારો. આવો સંતુલિત માર્ગ લાંબા ગાળે સ્થિર સફળતા આપે છે.","અર્જુન પણ દુવિધામાં હતો. ગીતા કહે છે કે જ્ઞાનથી સંશય કાપો, સ્વધર્મ અને ફરજ ઓળખો, અને બરાબર વિચારીને નિર્ણય લો. જેમાં સ્વાર્થ કે ફળની લાલચ ઓછી હોય, તે નિર્ણય સામાન્ય રીતે વધુ સ્પષ્ટ અને શાંત હોય છે.","ચંચળ મન માનવ-સહજ છે; અર્જુન પણ તેને વશ કરવું કઠિન માનતો હતો. કૃષ્ણ કહે છે કે અભ્યાસ અને વૈરાગ્યથી તે વશ થાય છે. રોજનો નાનો, નિયમિત અભ્યાસ ધીમે ધીમે એકાગ્રતા બનાવે છે.","પ્રિયજનનો વિયોગ ગહન દુઃખ આપે છે અને તેને અનુભવવું સ્વાભાવિક છે. ગીતા આત્માની નિત્યતા સમજાવીને શોકમાં આધાર આપે છે અને જીવનનું કર્તવ્ય ચાલુ રાખવા પ્રેરે છે. સમય, સ્વજનો અને પ્રાર્થના દુઃખને હળવું કરે છે.","અપેક્ષા વધે ત્યારે સંબંધ ભારે બને છે. ગીતા દ્વેષ વિના, દયા અને ક્ષમાથી, અહંકાર છોડીને વર્તવાનું કહે છે. સેવા-ભાવે નિભાવેલા સંબંધો બદલાની ગણતરી વિના પણ સમૃદ્ધ બને છે.","આળસ અને પ્રમાદ તમોગુણનું લક્ષણ છે. રજોગુણ એટલે ક્રિયાશીલતા અને સત્ત્વગુણ એટલે જ્ઞાન-નિયમ વધારવાથી તમસ ઘટે છે. સંતુલિત આહાર-નિદ્રા અને નાનાં પગલાંથી શરૂઆત કરો.","ગીતા કામ, ક્રોધ અને લોભને આત્માનો નાશ કરનારા શત્રુ કહે છે. ઇચ્છા વિવેકને ઢાંકી દે છે, તેથી ઇચ્છા ક્યારે અને શા માટે જાગે છે તે ઓળખવું જરૂરી છે. ઇન્દ્રિયો અને મનને શિસ્ત આપવાથી ધીમે ધીમે નિયંત્રણ આવે છે.","ગીતા પ્રમાણે શાંતિ જ્ઞાન, આસક્તિ-ત્યાગ અને સમર્પણથી આવે છે. બહારનાં સુખો ક્ષણિક છે, પણ આત્મ-સંતોષ સ્થિર સુખ આપે છે. મૌન, ધ્યાન અને સંતોષ આનો સરળ અભ્યાસ છે.","ગીતા કર્મયોગ શીખવે છે: કામને ફરજ અને સેવા માનીને કરો. પરિણામ, પ્રમોશન કે સરખામણીની ચિંતા ઘટે તો કામની ગુણવત્તા વધે છે. સફળતા-નિષ્ફળતા બંનેમાં સમતા તણાવ ઘટાડે છે.","ગીતા કહે છે કે તમે નાશવંત શરીર કે ક્ષણિક સ્થિતિ નથી, અવિનાશી આત્મા છો. આ સમજ ડર અને હીનભાવ ઘટાડે છે. નાનાં સાહસો અને ધીમે ધીમે મળતી જીતથી વિશ્વાસ મજબૂત થાય છે.","‘હું જ કરું છું’ એ ભાવ અહંકાર છે. ગીતા કહે છે કે કર્મ પ્રકૃતિના ગુણોથી થાય છે, અને આપણે નિમિત્ત છીએ. આ ભાવ આવે તો સફળતામાં નમ્રતા અને નિષ્ફળતામાં સ્વસ્થતા રહે છે.","ગીતાની ભક્તિ દેખાડો નહીં, સમર્પણ છે. પ્રેમથી અર્પણ કરેલું નાનું પણ સ્વીકાર્ય છે અને અનન્ય ભાવ મનને સ્થિર કરે છે. નિયમિત પ્રાર્થના અને કર્મ-અર્પણ ભક્તિને ગાઢ બનાવે છે."];
+var A_EXTRA=[
+{t:"💪 આત્મવિશ્વાસ અને હિંમત",v:["ઊઠ, શત્રુઓ પર વિજય મેળવ; તું માત્ર નિમિત્ત થા. (૧૧-૩૩)","આત્મા ન જન્મે છે, ન મરે છે; તે અવિનાશી અને નિત્ય છે. (૨-૨૦)","આત્મા વડે આત્માનો ઉદ્ધાર કર. (૬-૫)"],a:"તું શરીર અને મનથી પણ મોટો, અવિનાશી આત્મા છે; ડર અને હીનભાવ ક્ષણિક છે.",s:["રોજ સવારે પોતાની ૩ સારી બાબતો લખો.","આજે એક નાનું ડરામણું કામ કરી જુઓ."]},
+{t:"🪞 અહંકાર અને અભિમાન",v:["“હું કર્તા” એવા અભિમાનનો ત્યાગ કર. (૨-૪૮)","અહંકારી માને છે કે ‘બધું હું જ કરું છું’; કર્મ ગુણોથી થાય છે. (૩-૨૭)","દંભ, દર્પ, અભિમાન આસુરી સંપત્તિના લક્ષણ છે. (૧૬-૪)"],a:"સફળતામાં ‘હું’ ઓછું અને ‘નિમિત્ત’ ભાવ વધારો; તેથી મન હળવું રહે છે.",s:["સફળતાનો શ્રેય બીજાને પણ આપો.","દિવસ પૂરો થતાં કર્મ ઈશ્વરને અર્પણ કરો."]},
+{t:"🙏 ભક્તિ અને શ્રદ્ધા",v:["પત્ર, પુષ્પ, ફળ કે જળ પ્રેમથી અર્પણ કરે તો હું સ્વીકારું છું. (૯-૨૬)","અનન્ય ભાવે ઉપાસના કરનારના જીવનનો ભાર હું ઉઠાવું છું. (૯-૨૨)","મારામાં મન રાખ, ભક્ત થા, નમસ્કાર કર. (૯-૩૪)"],a:"ભક્તિ એટલે સમર્પણ: નાનું કામ પણ પ્રેમથી ઈશ્વરને અર્પણ કરો.",s:["રોજ ૫ મિનિટ પ્રાર્થના કરો.","દિવસનું એક કામ અર્પણ ભાવથી કરો."]}
+];
+A_EXTRA.forEach(function(item){A.push(item)});
 A.forEach(function(a,i){a.d=D[i]});
 var C=[["m","🧠 મન"],["w","💼 કામ-સફળતા"],["r","❤️ સંબંધ"],["l","🌱 જીવન"],["s","🙏 આધ્યાત્મિક"]];
 var Q=[
@@ -222,14 +171,14 @@ function drawF(){fl.innerHTML="";[["","✨ બધા"]].concat(C).forEach(functi
 function drawQ(){qs.innerHTML="";Q.forEach(function(x,i){if(cur&&x[0]!==cur)return;var b=document.createElement("button");b.className="qb";b.style.animationDelay=(i%8*30)+"ms";b.textContent=x[1];b.onclick=function(){show(i)};qs.appendChild(b)})}
 function ent(e){if(typeof e==="number")return A[e];for(var i=0;i<T.length;i++)if(T[i].n===e)return T[i]}
 function L(a){return a.map(function(y){return '<div class="v">'+esc(y)+'</div>'}).join("")}
-function fin(){var c=document.getElementById("cl");c.onclick=close_;md.classList.add("on");sh.scrollTop=0}
+function fin(){lastFocus=document.activeElement;var c=document.getElementById("cl");c.onclick=close_;md.classList.add("on");sh.scrollTop=0;c.focus()}
 function show(i){var x=Q[i],o=ent(x[2]),h='<h3>❓ '+esc(x[1])+'</h3>';
 if(o.k){h+='<div class="a-h">🌼 ટૂંકમાં</div><p>'+esc(o.a)+'</p><div class="a-h">📖 ગીતા શું કહે છે</div>'+L(o.v)+'<div class="a-h">🌱 વિસ્તારથી સમજો</div><p>'+esc(o.d)+'</p>'}
 else{h+='<div class="a-h">🌼 ટૂંકમાં</div><p>'+esc(o.e)+'</p>'+dt(o)+'<div class="a-h">📖 મુખ્ય શ્લોકો-ભાવ</div>'+L(o.p)}
 if(x[3])h+='<p><b>💡 તમારા પ્રશ્ન માટે:</b> '+esc(x[3])+'</p>';
 if(o.s)h+='<div class="a-h">👣 આજથી પગલાં</div><ol>'+o.s.map(function(y){return '<li>'+esc(y)+'</li>'}).join("")+'</ol>';
 sh.innerHTML=h+'<div class="row"><button class="p" id="cl">બંધ કરો</button></div>';fin()}
-function open_(k){var t=T[k];sh.innerHTML='<h3>'+t.i+' '+esc(t.n)+'</h3><p class="ess">'+esc(t.e)+'</p>'+dt(t)+'<div class="a-h">📖 મુખ્ય શ્લોકો-ભાવ</div><ul>'+t.p.map(function(x){return "<li>"+esc(x)+"</li>"}).join("")+'</ul><div class="row"><button class="p" id="cl">બંધ કરો</button></div>';fin()}
+function open_(k){var t=T[k];sh.innerHTML='<h3>'+esc(t.i)+' '+esc(t.n)+'</h3><p class="ess">'+esc(t.e)+'</p>'+dt(t)+'<div class="a-h">📖 મુખ્ય શ્લોકો-ભાવ</div><ul>'+t.p.map(function(x){return "<li>"+esc(x)+"</li>"}).join("")+'</ul><div class="row"><button class="p" id="cl">બંધ કરો</button></div>';fin()}
 drawF();drawQ();
 </script>
 <script>
